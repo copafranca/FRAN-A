@@ -1,0 +1,1333 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRANÇA | Free Fire Esports</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#05070c;
+  --panel:#0b1220;
+  --panel2:#101c30;
+  --blue:#0755d9;
+  --light:#2385ff;
+  --white:#f4f7ff;
+  --muted:#8b9bb5;
+  --border:rgba(35,133,255,.22);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(0,75,190,.15),transparent 35%),
+    radial-gradient(circle at 85% 80%,rgba(0,100,255,.12),transparent 35%);
+}
+
+header {
+  min-height:82px;
+  padding:0 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(5,7,12,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  font-family:Orbitron,sans-serif;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span {color:var(--light)}
+
+nav {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+}
+
+nav button {
+  color:#aab8d0;
+  background:transparent;
+  border:0;
+  padding:12px 9px;
+  cursor:pointer;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+nav button:hover,nav button.active {color:var(--light)}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:27px;
+  cursor:pointer;
+}
+
+.page {display:none;min-height:calc(100vh - 150px)}
+.page.active {display:block}
+
+.container {
+  width:88%;
+  max-width:1250px;
+  margin:auto;
+  padding:75px 0;
+}
+
+.eyebrow {
+  color:var(--light);
+  font-family:Orbitron,sans-serif;
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:17px;
+}
+
+h1,h2,h3 {font-family:Orbitron,sans-serif}
+
+.blue {color:var(--light)}
+
+.section-title {
+  font-size:clamp(27px,4vw,42px);
+  margin-bottom:15px;
+}
+
+.section-description {
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:38px;
+}
+
+/* INÍCIO */
+
+.hero {
+  min-height:700px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    linear-gradient(rgba(5,7,12,.65),rgba(5,7,12,.96)),
+    radial-gradient(ellipse at center,#073b83 0%,#08162d 38%,#05070c 75%);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  width:550px;
+  height:550px;
+  border:1px solid rgba(35,133,255,.17);
+  border-radius:50%;
+  box-shadow:0 0 100px rgba(0,90,255,.1);
+}
+
+.hero-content {z-index:1;padding:30px}
+
+.hero-tag {
+  display:inline-block;
+  border:1px solid var(--blue);
+  padding:10px 20px;
+  color:#83baff;
+  letter-spacing:4px;
+  font-size:10px;
+  margin-bottom:28px;
+}
+
+.hero h1 {
+  font-size:clamp(55px,12vw,115px);
+  font-weight:900;
+  letter-spacing:9px;
+  text-shadow:0 0 45px rgba(35,133,255,.35);
+}
+
+.hero h1 span {color:var(--light)}
+
+.hero h2 {
+  font-size:clamp(13px,2vw,20px);
+  letter-spacing:5px;
+  margin:22px 0;
+}
+
+.hero p {
+  color:#a7b6d0;
+  max-width:620px;
+  margin:auto;
+  line-height:1.9;
+}
+
+.hero-button {
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  border:1px solid var(--light);
+  padding:16px 30px;
+  margin-top:35px;
+  font-weight:800;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+.hero-button:hover {background:var(--light)}
+
+.foundation {
+  color:var(--muted);
+  margin-top:45px;
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+/* CARDS */
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:linear-gradient(145deg,#101c30,#090e18);
+  border:1px solid var(--border);
+  padding:27px;
+  border-radius:8px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--light);
+  box-shadow:0 10px 30px rgba(0,80,200,.12);
+}
+
+.card h3 {font-size:16px;margin-bottom:13px}
+.card p {color:var(--muted);line-height:1.7;font-size:13px}
+
+.player-number {
+  font-family:Orbitron,sans-serif;
+  color:var(--light);
+  font-size:34px;
+  font-weight:900;
+  margin-bottom:17px;
+}
+
+.role {
+  display:inline-block;
+  color:#77b4ff;
+  background:rgba(35,133,255,.12);
+  border:1px solid var(--border);
+  padding:7px 11px;
+  margin:5px 0 17px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:800;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.stat {
+  background:#080f1b;
+  padding:12px;
+  border-radius:5px;
+}
+
+.stat strong {
+  display:block;
+  color:var(--light);
+  font-family:Orbitron,sans-serif;
+  font-size:21px;
+  margin-bottom:5px;
+}
+
+.stat small {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+/* TRAJETÓRIA */
+
+.timeline {
+  border-left:2px solid var(--blue);
+  margin-left:10px;
+  padding-left:28px;
+}
+
+.timeline-item {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:25px;
+  margin-bottom:20px;
+  position:relative;
+  border-radius:5px;
+}
+
+.timeline-item::before {
+  content:"";
+  position:absolute;
+  left:-36px;
+  top:28px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--light);
+  box-shadow:0 0 15px var(--light);
+}
+
+.timeline-item h3 {margin-bottom:10px}
+.timeline-item p {color:var(--muted);font-size:13px}
+
+/* CONTATO */
+
+.contact-box {
+  background:linear-gradient(135deg,#0c1b32,#080d17);
+  padding:45px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  max-width:700px;
+}
+
+.contact-box a {color:#70b2ff;text-decoration:none}
+
+/* STAFF */
+
+.staff-login {
+  max-width:430px;
+  margin:40px auto;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:35px;
+  border-radius:8px;
+}
+
+input,select,textarea {
+  width:100%;
+  background:#060b14;
+  color:white;
+  border:1px solid #233b5e;
+  padding:14px;
+  margin:9px 0 17px;
+  outline:none;
+  border-radius:4px;
+  font-family:inherit;
+}
+
+input:focus,select:focus {border-color:var(--light)}
+
+label {
+  font-size:11px;
+  color:#9db1d0;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.action-button {
+  background:var(--blue);
+  border:1px solid var(--light);
+  color:white;
+  padding:13px 20px;
+  cursor:pointer;
+  font-weight:800;
+  letter-spacing:1px;
+  margin:5px 5px 5px 0;
+  border-radius:3px;
+}
+
+.action-button:hover {background:var(--light)}
+
+.hidden {display:none!important}
+
+.admin-panel {
+  background:var(--panel);
+  padding:28px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-top:25px;
+}
+
+.admin-panel h3 {margin:25px 0 15px}
+
+.admin-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+
+.notice {
+  color:#91a6c6;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:20px;
+}
+
+.status {
+  font-size:12px;
+  color:#77b4ff;
+  margin:15px 0;
+}
+
+footer {
+  padding:30px;
+  text-align:center;
+  background:#05070c;
+  border-top:1px solid var(--border);
+  color:#63748f;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+footer span {color:var(--light)}
+
+@media(max-width:950px) {
+  header {padding:0 5%}
+  nav {
+    display:none;
+    position:absolute;
+    top:82px;
+    left:0;
+    width:100%;
+    padding:15px;
+    background:#080d17;
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+  nav.open {display:flex}
+  nav button {width:100%;padding:14px}
+  .menu-toggle {display:block}
+  .hero {min-height:620px}
+  .container {width:90%;padding:55px 0}
+  .contact-box {padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FRAN<span>ÇA</span></div>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav id="navigation">
+    <button class="active" onclick="showPage('inicio',this)">O INÍCIO</button>
+    <button onclick="showPage('jogadores',this)">JOGADORES</button>
+    <button onclick="showPage('trajetoria',this)">TRAJETÓRIA</button>
+    <button onclick="showPage('conquistas',this)">CONQUISTAS</button>
+    <button onclick="showPage('calendario',this)">CALENDÁRIO</button>
+    <button onclick="showPage('contato',this)">CONTATO</button>
+    <button onclick="showPage('staff',this)">STAFF</button>
+  </nav>
+</header>
+
+<!-- 1. INÍCIO -->
+
+<section id="inicio" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">ORGANIZAÇÃO COMPETITIVA DE FREE FIRE</div>
+      <h1>FRAN<span>ÇA</span></h1>
+      <h2>BUILT TO COMPETE.</h2>
+
+      <p>
+        Não somos apenas cinco jogadores.
+        Somos uma equipe, uma família e um objetivo.
+        Cada partida é uma oportunidade de mostrar
+        nossa força. Cada campeonato é uma nova batalha.
+        Aqui, desistir nunca será uma opção.
+      </p>
+
+      <button class="hero-button"
+        onclick="showPage('jogadores',document.querySelectorAll('nav button')[1])">
+        CONHEÇA NOSSO ELENCO
+      </button>
+
+      <div class="foundation">FUNDADA EM 01 DE DEZEMBRO DE 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. JOGADORES -->
+
+<section id="jogadores" class="page">
+  <div class="container">
+    <div class="eyebrow">NOSSO ELENCO OFICIAL</div>
+    <h2 class="section-title">OS <span class="blue">JOGADORES</span></h2>
+    <p class="section-description">
+      Cinco jogadores. Cinco funções. Um único objetivo:
+      representar a FRANÇA da melhor maneira possível.
+    </p>
+
+    <div class="cards" id="playerCards">
+      <p>Carregando jogadores...</p>
+    </div>
+
+    <p class="notice">
+      REGISTRO DE DESEMPENHO: estatísticas contabilizadas
+      a partir de 01/12/2026 e atualizadas pela staff.
+    </p>
+  </div>
+</section>
+
+<!-- 3. TRAJETÓRIA -->
+
+<section id="trajetoria" class="page">
+  <div class="container">
+    <div class="eyebrow">NOSSA HISTÓRIA</div>
+    <h2 class="section-title">NOSSA <span class="blue">TRAJETÓRIA</span></h2>
+    <p class="section-description">
+      Cada campeonato representa uma oportunidade de evolução.
+      Aqui registramos a história competitiva da FRANÇA.
+    </p>
+
+    <div class="cards" style="margin-bottom:40px">
+      <div class="card">
+        <div class="player-number" id="totalCamps">0</div>
+        <p>CAMPEONATOS DISPUTADOS</p>
+      </div>
+      <div class="card">
+        <div class="player-number" id="totalWins">0</div>
+        <p>CAMPEONATOS VENCIDOS</p>
+      </div>
+    </div>
+
+    <div class="timeline" id="tournamentTimeline">
+      <div class="timeline-item">
+        <h3>01 DE DEZEMBRO DE 2026</h3>
+        <p>Fundação oficial da equipe FRANÇA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CONQUISTAS -->
+
+<section id="conquistas" class="page">
+  <div class="container">
+    <div class="eyebrow">NOSSO LEGADO</div>
+    <h2 class="section-title">NOSSAS <span class="blue">CONQUISTAS</span></h2>
+    <p class="section-description">
+      Cada título será uma marca da dedicação,
+      do trabalho em equipe e da nossa evolução.
+    </p>
+
+    <div class="cards" id="achievementCards"></div>
+  </div>
+</section>
+
+<!-- 5. CALENDÁRIO -->
+
+<section id="calendario" class="page">
+  <div class="container">
+    <div class="eyebrow">AGENDA COMPETITIVA</div>
+    <h2 class="section-title">NOSSO <span class="blue">CALENDÁRIO</span></h2>
+    <p class="section-description">
+      Acompanhe os próximos compromissos da FRANÇA:
+      campeonatos, treinos e atividades da equipe.
+    </p>
+
+    <div class="cards" id="calendarCards"></div>
+  </div>
+</section>
+
+<!-- 6. CONTATO -->
+
+<section id="contato" class="page">
+  <div class="container">
+    <div class="eyebrow">FALE COM A FRANÇA</div>
+    <h2 class="section-title">ENTRE EM <span class="blue">CONTATO</span></h2>
+    <p class="section-description">
+      Tem interesse em fazer parte da nossa história?
+      Entre em contato com a equipe.
+    </p>
+
+    <div class="contact-box">
+      <h3>FRANÇA ESPORTS</h3>
+      <p style="margin:20px 0;color:#9aabc5;line-height:1.9">
+        Estamos construindo nossa trajetória no cenário competitivo
+        de Free Fire. Acompanhe nossas atividades e novidades.
+      </p>
+
+      <p>Instagram: <a href="#" id="instagramLink">Adicionar perfil</a></p>
+      <p style="margin-top:15px">
+        Contato da staff: <span class="blue">A definir</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. STAFF -->
+
+<section id="staff" class="page">
+  <div class="container">
+    <div class="eyebrow">ACESSO RESTRITO</div>
+    <h2 class="section-title">CENTRAL DA <span class="blue">STAFF</span></h2>
+    <p class="section-description">
+      Área de gerenciamento interno da equipe FRANÇA.
+    </p>
+
+    <div class="staff-login" id="loginBox">
+      <h3 style="margin-bottom:20px">LOGIN STAFF</h3>
+
+      <label>NOME DE USUÁRIO</label>
+      <input
+        type="text"
+        id="staffUsername"
+        placeholder="Digite seu nome de usuário"
+        autocomplete="username"
+      >
+
+      <label>SENHA</label>
+      <input
+        type="password"
+        id="staffPassword"
+        placeholder="Sua senha"
+        autocomplete="current-password"
+      >
+
+      <button class="action-button" onclick="login()">ENTRAR</button>
+      <p class="notice" id="loginMessage"></p>
+    </div>
+
+    <div class="admin-panel hidden" id="adminPanel">
+      <h2>PAINEL ADMINISTRATIVO</h2>
+      <p class="notice" id="staffIdentity"></p>
+      <p class="status" id="connectionStatus">Conectando...</p>
+
+      <button class="action-button" onclick="logout()">SAIR DA STAFF</button>
+
+      <h3>ESTATÍSTICAS DOS JOGADORES</h3>
+
+      <label>SELECIONE O JOGADOR</label>
+      <select id="editPlayer" onchange="loadPlayerData()"></select>
+
+      <div class="admin-grid">
+        <div>
+          <label>KILLS</label>
+          <input type="number" min="0" step="1" id="editKills">
+        </div>
+        <div>
+          <label>CAMPEONATOS JOGADOS</label>
+          <input type="number" min="0" step="1" id="editPlayerCamps">
+        </div>
+        <div>
+          <label>TREINOS JOGADOS</label>
+          <input type="number" min="0" step="1" id="editTraining">
+        </div>
+        <div>
+          <label>FALTAS</label>
+          <input type="number" min="0" step="1" id="editAbsences">
+        </div>
+      </div>
+
+      <button class="action-button" onclick="savePlayerData()">
+        SALVAR ESTATÍSTICAS
+      </button>
+
+      <h3>CADASTRAR CAMPEONATO</h3>
+
+      <label>NOME DO CAMPEONATO</label>
+      <input id="campName" placeholder="Nome do campeonato">
+
+      <label>DATA DO CAMPEONATO</label>
+      <input type="date" id="campDate">
+
+      <label>RESULTADO</label>
+      <select id="campResult">
+        <option value="Participação">Participação</option>
+        <option value="Vitória">Vitória</option>
+      </select>
+
+      <button class="action-button" onclick="addTournament()">
+        ADICIONAR CAMPEONATO
+      </button>
+
+      <h3>CADASTRAR EVENTO NO CALENDÁRIO</h3>
+
+      <label>NOME DO EVENTO</label>
+      <input id="eventName" placeholder="Treino ou campeonato">
+
+      <label>DATA</label>
+      <input type="date" id="eventDate">
+
+      <label>TIPO</label>
+      <select id="eventType">
+        <option>Treino</option>
+        <option>Campeonato</option>
+        <option>Reunião</option>
+      </select>
+
+      <button class="action-button" onclick="addEvent()">
+        ADICIONAR EVENTO
+      </button>
+
+      <p class="notice">
+        As alterações são compartilhadas pelo Firebase.
+        Somente contas autorizadas pela staff podem editar.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>FRANÇA ESPORTS</span> — TODOS OS DIREITOS RESERVADOS.</p>
+  <p style="margin-top:10px">BUILT TO COMPETE.</p>
+</footer>
+
+<!-- FIREBASE E SISTEMA DO SITE -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  onValue,
+  get,
+  set,
+  update,
+  push
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+// CONFIGURAÇÃO DO FIREBASE
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAzRwK5arxRACxb6MDkOATh7tjY3UJ7ako",
+  authDomain: "franca-187c9.firebaseapp.com",
+  databaseURL: "https://franca-187c9-default-rtdb.firebaseio.com",
+  projectId: "franca-187c9",
+  storageBucket: "franca-187c9.firebasestorage.app",
+  messagingSenderId: "656792792920",
+  appId: "1:656792792920:web:5f5d49fe95e434547a3f2d",
+  measurementId: "G-W91DCM8YEY"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+// CONFIGURAÇÃO DOS USUÁRIOS DA STAFF
+// O nome será usado no login.
+// O e-mail será usado internamente pelo Firebase.
+// NÃO coloque senhas neste código.
+
+const STAFF_USERS = {
+  "gabriel": "SEUEMAIL@EXEMPLO.COM"
+};
+
+function normalizeUsername(username) {
+  return username.trim().toLowerCase();
+}
+
+function isAuthorizedEmail(email) {
+  if (!email) return false;
+
+  return Object.values(STAFF_USERS).some(
+    staffEmail =>
+      staffEmail.toLowerCase() === email.toLowerCase()
+  );
+}
+
+// JOGADORES
+
+const defaultPlayers = [
+  {
+    name:"Gabriel",
+    role:"ATIRADOR",
+    kills:1,
+    camps:0,
+    training:0,
+    absences:0
+  },
+  {
+    name:"Andrell",
+    role:"RUSH 2",
+    kills:0,
+    camps:0,
+    training:0,
+    absences:0
+  },
+  {
+    name:"João Lucas",
+    role:"RUSH 1",
+    kills:0,
+    camps:0,
+    training:0,
+    absences:0
+  },
+  {
+    name:"Arthur",
+    role:"RUSH 1",
+    kills:0,
+    camps:0,
+    training:0,
+    absences:0
+  },
+  {
+    name:"Alisson",
+    role:"SUPORTE",
+    kills:0,
+    camps:0,
+    training:0,
+    absences:0
+  }
+];
+
+let players = defaultPlayers;
+let tournaments = [];
+let events = [];
+let currentUser = null;
+let isAuthorizedStaff = false;
+
+const rootRef = ref(db,"franca");
+
+// FUNÇÕES DE SEGURANÇA DA INTERFACE
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function formatDate(date) {
+  if (!date) return "Data não informada";
+  const [y,m,d] = date.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+function isStaff() {
+  if (!currentUser || !isAuthorizedStaff) {
+    alert("Acesso exclusivo da staff!");
+    return false;
+  }
+  return true;
+}
+
+// INICIALIZAÇÃO DO BANCO
+
+async function initializeDatabase() {
+  const snapshot = await get(rootRef);
+  const data = snapshot.val() || {};
+
+  if (!data.players) {
+    const initialPlayers = {};
+
+    defaultPlayers.forEach((player,index) => {
+      initialPlayers[index] = player;
+    });
+
+    await update(rootRef,{
+      players:initialPlayers,
+      seedVersion:1
+    });
+
+    return;
+  }
+
+  // Corrige a estatística inicial do Gabriel apenas uma vez.
+  if (!data.seedVersion) {
+    const entries = Object.entries(data.players);
+
+    const gabriel = entries.find(
+      ([key,player]) => player.name === "Gabriel"
+    );
+
+    if (gabriel) {
+      await update(ref(db,`franca/players/${gabriel[0]}`),{
+        kills:1
+      });
+    }
+
+    await set(ref(db,"franca/seedVersion"),1);
+  }
+}
+
+// SINCRONIZAÇÃO EM TEMPO REAL
+
+onValue(rootRef,snapshot => {
+  const data = snapshot.val() || {};
+
+  if (data.players) {
+    players = Object.keys(data.players)
+      .sort((a,b) => Number(a)-Number(b))
+      .map(key => data.players[key]);
+  } else {
+    players = defaultPlayers;
+  }
+
+  tournaments = data.tournaments
+    ? Object.values(data.tournaments) : [];
+
+  events = data.events
+    ? Object.values(data.events) : [];
+
+  document.getElementById("connectionStatus").textContent =
+    "● CONECTADO AO BANCO DE DADOS";
+
+  renderAll();
+
+},error => {
+  console.error("Erro de leitura Firebase:",error);
+
+  document.getElementById("connectionStatus").textContent =
+    "ERRO DE CONEXÃO COM O BANCO";
+});
+
+// LOGIN POR NOME E SENHA
+
+async function login() {
+  const username = normalizeUsername(
+    document.getElementById("staffUsername").value
+  );
+
+  const password =
+    document.getElementById("staffPassword").value;
+
+  const message =
+    document.getElementById("loginMessage");
+
+  message.textContent = "Verificando acesso...";
+
+  try {
+    if (!username || !password) {
+      throw new Error("Informe nome de usuário e senha.");
+    }
+
+    const email = STAFF_USERS[username];
+
+    if (!email || email === "SEUEMAIL@EXEMPLO.COM") {
+      throw new Error(
+        "Nome de usuário não cadastrado. Configure STAFF_USERS no código."
+      );
+    }
+
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await initializeDatabase();
+
+    message.textContent = "";
+
+  } catch(error) {
+    console.error(error);
+
+    message.textContent =
+      error.code === "auth/invalid-credential"
+        ? "Nome de usuário ou senha incorretos."
+        : (
+            error.message ||
+            "Não foi possível entrar. Verifique os dados."
+          );
+  }
+}
+
+// SAIR DA STAFF
+
+async function logout() {
+  await signOut(auth);
+}
+
+// VERIFICAÇÃO DE AUTENTICAÇÃO
+
+onAuthStateChanged(auth,user => {
+  currentUser = user;
+
+  isAuthorizedStaff = !!(
+    user && isAuthorizedEmail(user.email)
+  );
+
+  document.getElementById("loginBox")
+    .classList.toggle("hidden",isAuthorizedStaff);
+
+  document.getElementById("adminPanel")
+    .classList.toggle("hidden",!isAuthorizedStaff);
+
+  if (isAuthorizedStaff) {
+    const username = Object.keys(STAFF_USERS).find(
+      name =>
+        STAFF_USERS[name].toLowerCase() ===
+        user.email.toLowerCase()
+    );
+
+    document.getElementById("staffIdentity").textContent =
+      "Conectado como: " + (username || "STAFF");
+
+    renderPlayers();
+  }
+});
+
+// NAVEGAÇÃO
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  document.getElementById("navigation")
+    .classList.remove("open");
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+  renderAll();
+}
+
+function toggleMenu() {
+  document.getElementById("navigation")
+    .classList.toggle("open");
+}
+
+// JOGADORES
+
+function renderPlayers() {
+  document.getElementById("playerCards").innerHTML =
+    players.map((player,index) => `
+      <div class="card">
+        <div class="player-number">0${index+1}</div>
+
+        <h3>${escapeHTML(player.name)}</h3>
+
+        <div class="role">
+          ${escapeHTML(player.role)}
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>${Number(player.kills)||0}</strong>
+            <small>KILLS</small>
+          </div>
+
+          <div class="stat">
+            <strong>${Number(player.camps)||0}</strong>
+            <small>CAMPEONATOS</small>
+          </div>
+
+          <div class="stat">
+            <strong>${Number(player.training)||0}</strong>
+            <small>TREINOS</small>
+          </div>
+
+          <div class="stat">
+            <strong>${Number(player.absences)||0}</strong>
+            <small>FALTAS</small>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+  const select = document.getElementById("editPlayer");
+  const previous = select.value;
+
+  select.innerHTML = players.map((p,i) =>
+    `<option value="${i}">${escapeHTML(p.name)}</option>`
+  ).join("");
+
+  if (previous !== "") {
+    select.value = previous;
+  }
+
+  loadPlayerData();
+}
+
+function loadPlayerData() {
+  const index =
+    Number(document.getElementById("editPlayer").value);
+
+  const player = players[index];
+
+  if (!player) return;
+
+  document.getElementById("editKills").value =
+    player.kills || 0;
+
+  document.getElementById("editPlayerCamps").value =
+    player.camps || 0;
+
+  document.getElementById("editTraining").value =
+    player.training || 0;
+
+  document.getElementById("editAbsences").value =
+    player.absences || 0;
+}
+
+// SALVAR ESTATÍSTICAS
+
+async function savePlayerData() {
+  if (!isStaff()) return;
+
+  const index =
+    document.getElementById("editPlayer").value;
+
+  const fields = [
+    "editKills",
+    "editPlayerCamps",
+    "editTraining",
+    "editAbsences"
+  ];
+
+  const values = fields.map(id =>
+    Number(document.getElementById(id).value)
+  );
+
+  if (
+    values.some(v =>
+      !Number.isSafeInteger(v) || v < 0
+    )
+  ) {
+    alert("Informe somente números inteiros positivos.");
+    return;
+  }
+
+  try {
+    await update(ref(db,`franca/players/${index}`),{
+      kills:values[0],
+      camps:values[1],
+      training:values[2],
+      absences:values[3]
+    });
+
+    alert("Estatísticas atualizadas para todos!");
+
+  } catch(error) {
+    console.error(error);
+
+    alert("Erro ao salvar. Confira as regras do Firebase.");
+  }
+}
+
+// CAMPEONATOS
+
+async function addTournament() {
+  if (!isStaff()) return;
+
+  const name =
+    document.getElementById("campName").value.trim();
+
+  const date =
+    document.getElementById("campDate").value;
+
+  const result =
+    document.getElementById("campResult").value;
+
+  if (!name || !date) {
+    alert("Preencha o nome e a data.");
+    return;
+  }
+
+  try {
+    await set(
+      push(ref(db,"franca/tournaments")),
+      {name,date,result}
+    );
+
+    document.getElementById("campName").value = "";
+    document.getElementById("campDate").value = "";
+
+    alert("Campeonato cadastrado!");
+
+  } catch(error) {
+    console.error(error);
+    alert("Erro ao cadastrar campeonato.");
+  }
+}
+
+function renderTournaments() {
+  const sorted = [...tournaments].sort((a,b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  document.getElementById("totalCamps").textContent =
+    tournaments.length;
+
+  document.getElementById("totalWins").textContent =
+    tournaments.filter(
+      t => t.result === "Vitória"
+    ).length;
+
+  document.getElementById("tournamentTimeline").innerHTML = `
+    <div class="timeline-item">
+      <h3>01 DE DEZEMBRO DE 2026</h3>
+      <p>Fundação oficial da equipe FRANÇA.</p>
+    </div>
+
+    ${sorted.length ? sorted.map(t => `
+      <div class="timeline-item">
+        <h3>${escapeHTML(t.name)}</h3>
+        <p>
+          ${formatDate(t.date)} — ${escapeHTML(t.result)}
+        </p>
+      </div>
+    `).join("") : `
+      <div class="timeline-item">
+        <h3>PRÓXIMOS CAPÍTULOS</h3>
+        <p>Aguardando os primeiros campeonatos.</p>
+      </div>
+    `}
+  `;
+
+  document.getElementById("achievementCards").innerHTML = `
+    <div class="card">
+      <div class="player-number">01</div>
+      <h3>O PRIMEIRO PASSO</h3>
+      <p>01/12/2026 — Fundação da FRANÇA.</p>
+    </div>
+
+    ${sorted.filter(
+      t => t.result === "Vitória"
+    ).map(t => `
+      <div class="card">
+        <div class="player-number">🏆</div>
+        <h3>${escapeHTML(t.name)}</h3>
+        <p>${formatDate(t.date)} — CAMPEÃ.</p>
+      </div>
+    `).join("")}
+  `;
+}
+
+// CALENDÁRIO
+
+async function addEvent() {
+  if (!isStaff()) return;
+
+  const name =
+    document.getElementById("eventName").value.trim();
+
+  const date =
+    document.getElementById("eventDate").value;
+
+  const type =
+    document.getElementById("eventType").value;
+
+  if (!name || !date) {
+    alert("Preencha o nome e a data.");
+    return;
+  }
+
+  try {
+    await set(
+      push(ref(db,"franca/events")),
+      {name,date,type}
+    );
+
+    document.getElementById("eventName").value = "";
+    document.getElementById("eventDate").value = "";
+
+    alert("Evento cadastrado!");
+
+  } catch(error) {
+    console.error(error);
+    alert("Erro ao cadastrar evento.");
+  }
+}
+
+function renderEvents() {
+  const sorted = [...events].sort((a,b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  document.getElementById("calendarCards").innerHTML =
+    sorted.length ? sorted.map(event => `
+      <div class="card">
+        <div class="event-date">
+          ${formatDate(event.date)}
+        </div>
+
+        <h3>${escapeHTML(event.name)}</h3>
+
+        <div class="role">
+          ${escapeHTML(event.type)}
+        </div>
+      </div>
+    `).join("") : `
+      <div class="card">
+        <div class="event-date">AGENDA INICIAL</div>
+        <h3>NENHUM EVENTO CADASTRADO</h3>
+        <p>
+          Os próximos treinos e campeonatos serão divulgados aqui.
+        </p>
+      </div>
+    `;
+}
+
+// ATUALIZA TODAS AS PÁGINAS
+
+function renderAll() {
+  renderPlayers();
+  renderTournaments();
+  renderEvents();
+}
+
+// FUNÇÕES USADAS PELOS BOTÕES DO HTML
+
+Object.assign(window,{
+  login,
+  logout,
+  showPage,
+  toggleMenu,
+  loadPlayerData,
+  savePlayerData,
+  addTournament,
+  addEvent
+});
+
+</script>
+
+</body>
+</html>
